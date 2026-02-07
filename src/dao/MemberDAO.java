@@ -7,92 +7,168 @@ import java.util.List;
 
 public class MemberDAO {
     private String url = "jdbc:postgresql://localhost:5432/gym_db";
-    private String user = "postgres";
-    private String pass = "lolitour123";
+    private String user = "postgres"; //
+    private String pass = "lolitour123"; //
 
-
-    private List<Member> fetchFromDB(String sql, String param) {
-        List<Member> list = new ArrayList<>();
-        try (Connection conn = DriverManager.getConnection(url, user, pass);
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            if (param != null) pstmt.setString(1, param);
-            ResultSet rs = pstmt.executeQuery();
-            while (rs.next()) {
-                list.add(new PremiumMember(
-                        rs.getInt("id"),
-                        rs.getString("name"),
-                        rs.getInt("age"),
-                        rs.getDouble("fee"),
-                        rs.getString("trainer")
-                ));
-            }
-        } catch (Exception e) {
-            System.out.println("Database Error: " + e.getMessage());
-        }
-        return list;
-    }
-
-    // 1. ADD
+    // 1. ADD MEMBER
     public void add(String name, int age, double fee, String trainer) {
-        String sql = "INSERT INTO members (name, age, fee, trainer) VALUES (?, ?, ?, ?)";
-        try (Connection conn = DriverManager.getConnection(url, user, pass);
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try {
+            Connection conn = DriverManager.getConnection(url, user, pass);
+            String sql = "INSERT INTO members (name, age, fee, trainer) VALUES (?, ?, ?, ?)";
+            PreparedStatement pstmt = conn.prepareStatement(sql);
             pstmt.setString(1, name);
             pstmt.setInt(2, age);
             pstmt.setDouble(3, fee);
             pstmt.setString(4, trainer);
             pstmt.executeUpdate();
-            System.out.println("✅ Saved successfully!");
+            conn.close();
+            System.out.println("Saved!");
         } catch (SQLException e) { e.printStackTrace(); }
     }
 
-    // 2. GET ALL
+    // 2. VIEW ALL
     public List<Member> getAll() {
-        return fetchFromDB("SELECT * FROM members ORDER BY id", null);
+        List<Member> list = new ArrayList<>();
+        try {
+            Connection conn = DriverManager.getConnection(url, user, pass);
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM members ORDER BY id");
+            while (rs.next()) {
+                list.add(new PremiumMember(rs.getInt("id"), rs.getString("name"),
+                        rs.getInt("age"), rs.getDouble("fee"), rs.getString("trainer")));
+            }
+            conn.close();
+        } catch (Exception e) { e.printStackTrace(); }
+        return list;
     }
 
-    // 3. GET REGULAR ONLY
+    // 3. VIEW REGULAR ONLY
     public List<Member> getRegularOnly() {
-        // Обычные те, у кого в поле тренер написано 'None'
-        return fetchFromDB("SELECT * FROM members WHERE trainer = 'None' OR trainer IS NULL ORDER BY id", null);
+        List<Member> list = new ArrayList<>();
+        try {
+            Connection conn = DriverManager.getConnection(url, user, pass);
+            String sql = "SELECT * FROM members WHERE trainer = 'None' OR trainer IS NULL";
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                list.add(new PremiumMember(rs.getInt("id"), rs.getString("name"),
+                        rs.getInt("age"), rs.getDouble("fee"), rs.getString("trainer")));
+            }
+            conn.close();
+        } catch (Exception e) { e.printStackTrace(); }
+        return list;
     }
 
-    // 4. GET PREMIUM ONLY
+    // 4. VIEW PREMIUM ONLY
     public List<Member> getPremiumOnly() {
-        // Премиум те, у кого есть имя тренера
-        return fetchFromDB("SELECT * FROM members WHERE trainer != 'None' AND trainer IS NOT NULL ORDER BY id", null);
+        List<Member> list = new ArrayList<>();
+        try {
+            Connection conn = DriverManager.getConnection(url, user, pass);
+            String sql = "SELECT * FROM members WHERE trainer != 'None' AND trainer IS NOT NULL";
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                list.add(new PremiumMember(rs.getInt("id"), rs.getString("name"),
+                        rs.getInt("age"), rs.getDouble("fee"), rs.getString("trainer")));
+            }
+            conn.close();
+        } catch (Exception e) { e.printStackTrace(); }
+        return list;
     }
 
-    // 5. UPDATE
+    // 5. UPDATE MEMBER
     public void update(int id, String name, int age, double fee, String trainer) {
-        String sql = "UPDATE members SET name=?, age=?, fee=?, trainer=? WHERE id=?";
-        try (Connection conn = DriverManager.getConnection(url, user, pass);
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try {
+            Connection conn = DriverManager.getConnection(url, user, pass);
+            String sql = "UPDATE members SET name=?, age=?, fee=?, trainer=? WHERE id=?";
+            PreparedStatement pstmt = conn.prepareStatement(sql);
             pstmt.setString(1, name);
             pstmt.setInt(2, age);
             pstmt.setDouble(3, fee);
             pstmt.setString(4, trainer);
             pstmt.setInt(5, id);
             pstmt.executeUpdate();
+            conn.close();
         } catch (SQLException e) { e.printStackTrace(); }
     }
 
-    // 6. DELETE
+    // 6. DELETE MEMBER
     public void delete(int id) {
-        try (Connection conn = DriverManager.getConnection(url, user, pass);
-             PreparedStatement pstmt = conn.prepareStatement("DELETE FROM members WHERE id = ?")) {
+        try {
+            Connection conn = DriverManager.getConnection(url, user, pass);
+            PreparedStatement pstmt = conn.prepareStatement("DELETE FROM members WHERE id = ?");
             pstmt.setInt(1, id);
             pstmt.executeUpdate();
+            conn.close();
         } catch (SQLException e) { e.printStackTrace(); }
     }
 
     // 7. SEARCH BY NAME
     public List<Member> search(String name) {
-        return fetchFromDB("SELECT * FROM members WHERE name ILIKE ?", "%" + name + "%");
+        List<Member> results = new ArrayList<>();
+        try {
+            Connection conn = DriverManager.getConnection(url, user, pass);
+            PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM members WHERE name ILIKE ?");
+            pstmt.setString(1, "%" + name + "%");
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                results.add(new PremiumMember(rs.getInt("id"), rs.getString("name"),
+                        rs.getInt("age"), rs.getDouble("fee"), rs.getString("trainer")));
+            }
+            conn.close();
+        } catch (Exception e) { e.printStackTrace(); }
+        return results;
     }
 
     // 8. SEARCH BY TRAINER
-    public List<Member> searchByTrainer(String trainerName) {
-        return fetchFromDB("SELECT * FROM members WHERE trainer ILIKE ?", "%" + trainerName + "%");
+    public List<Member> searchByTrainer(String tName) {
+        List<Member> results = new ArrayList<>();
+        try {
+            Connection conn = DriverManager.getConnection(url, user, pass);
+            PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM members WHERE trainer ILIKE ?");
+            pstmt.setString(1, "%" + tName + "%");
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                results.add(new PremiumMember(rs.getInt("id"), rs.getString("name"),
+                        rs.getInt("age"), rs.getDouble("fee"), rs.getString("trainer")));
+            }
+            conn.close();
+        } catch (Exception e) { e.printStackTrace(); }
+        return results;
+    }
+
+    // 9. SEARCH BY FEE (NEW! Week 8)
+    public List<Member> searchByFee(double minFee) {
+        List<Member> results = new ArrayList<>();
+        try {
+            Connection conn = DriverManager.getConnection(url, user, pass);
+            PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM members WHERE fee >= ?");
+            pstmt.setDouble(1, minFee);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                results.add(new PremiumMember(rs.getInt("id"), rs.getString("name"),
+                        rs.getInt("age"), rs.getDouble("fee"), rs.getString("trainer")));
+            }
+            conn.close();
+        } catch (Exception e) { e.printStackTrace(); }
+        return results;
+    }
+
+    // 10. SEARCH BY AGE RANGE (NEW! Week 8)
+    public List<Member> searchByAgeRange(int min, int max) {
+        List<Member> results = new ArrayList<>();
+        try {
+            Connection conn = DriverManager.getConnection(url, user, pass);
+            PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM members WHERE age BETWEEN ? AND ?");
+            pstmt.setInt(1, min);
+            pstmt.setInt(2, max);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                results.add(new PremiumMember(rs.getInt("id"), rs.getString("name"),
+                        rs.getInt("age"), rs.getDouble("fee"), rs.getString("trainer")));
+            }
+            conn.close();
+        } catch (Exception e) { e.printStackTrace(); }
+        return results;
     }
 }
