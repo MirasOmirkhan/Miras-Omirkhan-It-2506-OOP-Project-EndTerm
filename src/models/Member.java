@@ -19,6 +19,6 @@ public abstract class Member implements GymOperations {
 
     @Override
     public String toString() {
-        return "ID: " + id + " | Name: " + name + " | Age: " + age + " | Fee: $" + fee;
+        return "ID: " + id + " | Name: " + name + " | Age: " + age + " | Fee: $" + fee ;
     }
 }

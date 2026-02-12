@@ -12,20 +12,17 @@ public class MenuManager {
     public void run() {
         int choice = -1;
         while (choice != 0) {
-            System.out.println("\n--- STAFF MANAGEMENT ---"); //
             System.out.println("1. Add Regular Member");
             System.out.println("2. Add Premium Member");
             System.out.println("3. View All Members");
             System.out.println("4. View Regular Only");
             System.out.println("5. View Premium Only");
-            System.out.println("6. Update Member (Week 8)");
-            System.out.println("7. Delete Member (Week 8)");
-            System.out.println("--- SEARCH & FILTER ---");
+            System.out.println("6. Update Member ");
+            System.out.println("7. Delete Member ");
             System.out.println("8. Search by Name");
             System.out.println("9. Search by Trainer");
             System.out.println("10. Search by Fee (Salary >= X)");
             System.out.println("11. Search by Age Range");
-            System.out.println("--- DEMO ---");
             System.out.println("12. Polymorphism Demo");
             System.out.println("0. Exit");
             System.out.print("Choice: ");

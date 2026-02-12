@@ -17,6 +17,6 @@ public class PremiumMember extends Member {
 
     @Override
     public String toString() {
-        return super.toString() + " | Trainer: " + trainer;
+        return super.toString() + " | Trainer: " + trainer ;
     }
 }

@@ -1,5 +1,5 @@
 package interfaces;
 
 public interface Menu {
-    void run();
+    void run() ;
 }

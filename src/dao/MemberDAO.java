@@ -153,7 +153,7 @@ public class MemberDAO {
         return results;
     }
 
-    // 9. SEARCH BY FEE (NEW! Week 8)
+    // 9. SEARCH BY FEE
     public List<Member> searchByFee(double minFee) {
         List<Member> results = new ArrayList<>();
         try {
@@ -172,7 +172,7 @@ public class MemberDAO {
         return results;
     }
 
-    // 10. SEARCH BY AGE RANGE (NEW! Week 8)
+    // 10. SEARCH BY AGE RANGE
     public List<Member> searchByAgeRange(int min, int max) {
         List<Member> results = new ArrayList<>();
         try {
