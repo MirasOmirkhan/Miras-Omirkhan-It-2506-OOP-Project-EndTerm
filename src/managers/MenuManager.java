@@ -30,34 +30,69 @@ public class MenuManager {
             System.out.println("0. Exit");
             System.out.print("Choice: ");
 
-            if (!sc.hasNextInt()) { sc.next(); continue; }
+            if (!sc.hasNextInt()) {
+                sc.next();
+                continue;
+            }
             choice = sc.nextInt();
             sc.nextLine();
 
             try {
                 switch (choice) {
-                    case 1: addMember(false); break;
-                    case 2: addMember(true); break;
-                    case 3: showList(dao.getAll()); break;
-                    case 4: showList(dao.getRegularOnly()); break;
-                    case 5: showList(dao.getPremiumOnly()); break;
-                    case 6: updateMember(); break;
-                    case 7: deleteMember(); break;
-                    case 8: searchByName(); break;
-                    case 9: searchByTrainer(); break;
-                    case 10: searchByFee(); break;
-                    case 11: searchByAge(); break;
-                    case 12: polyDemo(); break;
-                    case 0: System.out.println("Exiting..."); break;
+                    case 1:
+                        addMember(false);
+                        break;
+                    case 2:
+                        addMember(true);
+                        break;
+                    case 3:
+                        showList(dao.getAll());
+                        break;
+                    case 4:
+                        showList(dao.getRegularOnly());
+                        break;
+                    case 5:
+                        showList(dao.getPremiumOnly());
+                        break;
+                    case 6:
+                        updateMember();
+                        break;
+                    case 7:
+                        deleteMember();
+                        break;
+                    case 8:
+                        searchByName();
+                        break;
+                    case 9:
+                        searchByTrainer();
+                        break;
+                    case 10:
+                        searchByFee();
+                        break;
+                    case 11:
+                        searchByAge();
+                        break;
+                    case 12:
+                        polyDemo();
+                        break;
+                    case 0:
+                        System.out.println("Exiting...");
+                        break;
                 }
-            } catch (Exception e) { System.out.println("Error: " + e.getMessage()); }
+            } catch (Exception e) {
+                System.out.println("Error: " + e.getMessage());
+            }
         }
     }
 
     private void addMember(boolean isPremium) throws Exception {
-        System.out.print("Name: "); String n = sc.nextLine();
-        System.out.print("Age: "); int a = sc.nextInt();
-        System.out.print("Fee: "); double f = sc.nextDouble(); sc.nextLine();
+        System.out.print("Name: ");
+        String n = sc.nextLine();
+        System.out.print("Age: ");
+        int a = sc.nextInt();
+        System.out.print("Fee: ");
+        double f = sc.nextDouble();
+        sc.nextLine();
         String t = "None";
         if (isPremium) {
             System.out.print("Trainer Name: ");
@@ -72,11 +107,18 @@ public class MenuManager {
     }
 
     private void updateMember() {
-        System.out.print("ID: "); int id = sc.nextInt(); sc.nextLine();
-        System.out.print("New Name: "); String n = sc.nextLine();
-        System.out.print("New Age: "); int a = sc.nextInt();
-        System.out.print("New Fee: "); double f = sc.nextDouble(); sc.nextLine();
-        System.out.print("New Trainer: "); String t = sc.nextLine();
+        System.out.print("ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+        System.out.print("New Name: ");
+        String n = sc.nextLine();
+        System.out.print("New Age: ");
+        int a = sc.nextInt();
+        System.out.print("New Fee: ");
+        double f = sc.nextDouble();
+        sc.nextLine();
+        System.out.print("New Trainer: ");
+        String t = sc.nextLine();
         dao.update(id, n, a, f, t);
     }
 
@@ -97,13 +139,16 @@ public class MenuManager {
 
     private void searchByFee() {
         System.out.print("Enter Min Fee: ");
-        double fee = sc.nextDouble(); sc.nextLine();
+        double fee = sc.nextDouble();
+        sc.nextLine();
         showList(dao.searchByFee(fee));
     }
 
     private void searchByAge() {
-        System.out.print("Enter Min Age: "); int min = sc.nextInt();
-        System.out.print("Enter Max Age: "); int max = sc.nextInt();
+        System.out.print("Enter Min Age: ");
+        int min = sc.nextInt();
+        System.out.print("Enter Max Age: ");
+        int max = sc.nextInt();
         sc.nextLine();
         showList(dao.searchByAgeRange(min, max));
     }

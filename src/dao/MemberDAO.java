@@ -23,7 +23,9 @@ public class MemberDAO {
             pstmt.executeUpdate();
             conn.close();
             System.out.println("Saved!");
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     // 2. VIEW ALL
@@ -38,7 +40,9 @@ public class MemberDAO {
                         rs.getInt("age"), rs.getDouble("fee"), rs.getString("trainer")));
             }
             conn.close();
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         return list;
     }
 
@@ -55,7 +59,9 @@ public class MemberDAO {
                         rs.getInt("age"), rs.getDouble("fee"), rs.getString("trainer")));
             }
             conn.close();
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         return list;
     }
 
@@ -72,7 +78,9 @@ public class MemberDAO {
                         rs.getInt("age"), rs.getDouble("fee"), rs.getString("trainer")));
             }
             conn.close();
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         return list;
     }
 
@@ -89,7 +97,9 @@ public class MemberDAO {
             pstmt.setInt(5, id);
             pstmt.executeUpdate();
             conn.close();
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     // 6. DELETE MEMBER
@@ -100,7 +110,9 @@ public class MemberDAO {
             pstmt.setInt(1, id);
             pstmt.executeUpdate();
             conn.close();
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     // 7. SEARCH BY NAME
@@ -116,7 +128,9 @@ public class MemberDAO {
                         rs.getInt("age"), rs.getDouble("fee"), rs.getString("trainer")));
             }
             conn.close();
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         return results;
     }
 
@@ -133,7 +147,9 @@ public class MemberDAO {
                         rs.getInt("age"), rs.getDouble("fee"), rs.getString("trainer")));
             }
             conn.close();
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         return results;
     }
 
@@ -150,7 +166,9 @@ public class MemberDAO {
                         rs.getInt("age"), rs.getDouble("fee"), rs.getString("trainer")));
             }
             conn.close();
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         return results;
     }
 
@@ -168,7 +186,9 @@ public class MemberDAO {
                         rs.getInt("age"), rs.getDouble("fee"), rs.getString("trainer")));
             }
             conn.close();
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         return results;
     }
 }
